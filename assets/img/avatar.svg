@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Avatar">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"  stop-color="#1e3a8a"/>
+      <stop offset="55%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity=".55"/>
+    </linearGradient>
+  </defs>
+  <!-- background disk -->
+  <circle cx="80" cy="80" r="80" fill="url(#bg)"/>
+  <!-- soft cloud silhouette -->
+  <path d="M38 96c-7 0-13-5-13-12s6-12 13-12c1-9 9-16 19-16 8 0 15 5 18 12 2-1 4-1 6-1 8 0 15 6 15 14 0 8-7 15-15 15H38z"
+        fill="#ffffff" opacity=".18"/>
+  <!-- shield -->
+  <path d="M80 36l28 10v18c0 17-11 30-28 37-17-7-28-20-28-37V46l28-10z"
+        fill="url(#shield)" stroke="#ffffff" stroke-opacity=".9" stroke-width="2"/>
+  <!-- RM initials inside the shield -->
+  <text x="80" y="92" text-anchor="middle" dominant-baseline="middle"
+        font-family="ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="800" fill="#1e3a8a"
+        letter-spacing="1">RM</text>
+</svg>

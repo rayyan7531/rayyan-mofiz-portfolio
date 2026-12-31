@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <meta name="description" content="Personal portfolio" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--
+      ============================================================
+      To update your site, edit content.js (one simple file).
+      No server needed. Save it, refresh the browser — done.
+      ============================================================
+    -->
+
+    <header class="site-header">
+      <nav class="nav container">
+        <a class="brand" href="#top" data-bind="profile.name">Portfolio</a>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#certifications">Certs</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#awards">Awards</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" type="button" aria-label="Toggle theme">🌙</button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section id="top" class="hero container">
+        <div class="hero-bg" aria-hidden="true"></div>
+
+        <div class="hero-main">
+          <aside class="hero-left">
+            <div class="avatar-ring">
+              <img class="avatar" data-bind-attr="src:profile.avatar" alt="" />
+            </div>
+            <span class="availability"><span class="dot"></span> Available for opportunities</span>
+          </aside>
+
+          <div class="hero-right">
+            <h1 class="hero-title" data-bind="profile.name">Your Name</h1>
+            <p class="role" data-bind="profile.role"></p>
+            <p class="tagline" data-bind="profile.tagline"></p>
+
+            <ul class="expertise" data-list="expertise" data-template="expertise-pill" aria-label="Core expertise"></ul>
+            <template id="expertise-pill">
+              <li class="pill" data-bind-css-var="--pill:color">
+                <span class="pill-badge" data-bind="initials" data-bind-css-var="--pill:color"></span>
+                <span class="pill-label" data-bind="label"></span>
+              </li>
+            </template>
+
+            <div class="hero-meta">
+              <span class="hero-loc">📍 <span data-bind="profile.location"></span></span>
+              <a class="btn" data-bind-attr="href:profile.resumeUrl" href="#" target="_blank" rel="noopener">Résumé →</a>
+              <a class="btn btn-ghost" href="#projects">See the work ↓</a>
+            </div>
+          </div>
+        </div>
+
+        <ul class="impact-strip" data-list="impact" data-template="impact-metric" aria-label="Impact at a glance"></ul>
+        <template id="impact-metric">
+          <li class="impact-cell">
+            <span class="impact-value" data-bind="metric"></span>
+            <span class="impact-label" data-bind="label"></span>
+          </li>
+        </template>
+      </section>
+
+      <section id="about" class="section container">
+        <h2>About</h2>
+        <div data-list="about" data-template="about-item"></div>
+        <template id="about-item"><p data-bind="."></p></template>
+      </section>
+
+      <section id="skills" class="section container">
+        <h2>Skills</h2>
+        <div class="skills-grid" data-list="skills" data-template="skill-group"></div>
+        <template id="skill-group">
+          <article class="skill-card" data-bind-css-var="--card-color:color">
+            <h3 class="skill-head">
+              <span class="skill-chip" data-bind="icon"></span>
+              <span data-bind="group"></span>
+            </h3>
+            <ul class="skill-items" data-list="items" data-template="skill-item"></ul>
+          </article>
+        </template>
+        <template id="skill-item"><li class="skill-item"><span data-bind="."></span></li></template>
+      </section>
+
+      <section id="certifications" class="section container">
+        <h2>Certifications</h2>
+        <p class="section-lead">Multiple certifications across Azure and AWS — kept current as the platforms evolve.</p>
+        <div class="cert-grid" data-list="certifications" data-template="cert-card"></div>
+        <template id="cert-card">
+          <article class="cert-card" data-bind-attr="data-issuer:issuer">
+            <div class="cert-badge" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40">
+                <path d="M24 3l17 7v12c0 10-7 18-17 23C14 40 7 32 7 22V10l17-7z" fill="currentColor" opacity=".15"/>
+                <path d="M24 3l17 7v12c0 10-7 18-17 23C14 40 7 32 7 22V10l17-7z" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M16 24l6 6 11-13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="cert-body">
+              <h3><a data-bind="name" data-bind-attr="href:url"></a></h3>
+              <p class="cert-meta">
+                <span class="cert-issuer" data-bind="issuer"></span>
+                <span class="cert-code" data-bind="code"></span>
+              </p>
+            </div>
+          </article>
+        </template>
+      </section>
+
+      <section id="projects" class="section container">
+        <h2>Projects</h2>
+        <p class="section-lead">Real problems I've worked on — organized by area, with the architecture, the measurable impact, and the tools used.</p>
+        <div class="project-categories" data-list="projectCategories" data-template="project-category"></div>
+
+        <template id="project-category">
+          <section class="project-category" data-bind-css-var="--cat-color:color">
+            <header class="pcat-head">
+              <h3 class="pcat-title" data-bind="title"></h3>
+              <p class="pcat-lead" data-bind="lead"></p>
+            </header>
+            <div class="projects-grid" data-list="projects" data-template="project-card"></div>
+          </section>
+        </template>
+
+        <template id="project-card">
+          <article class="project-card" data-bind-css-var="--card-color:color">
+            <header class="pc-head">
+              <span class="pc-chip" data-bind="icon"></span>
+              <div class="pc-title">
+                <h3><a data-bind="name" data-bind-attr="href:link"></a></h3>
+                <p class="pc-problem" data-bind="problem"></p>
+              </div>
+            </header>
+
+            <div class="pc-block">
+              <h4 class="pc-h">Architecture</h4>
+              <div class="arch" data-bind-html="architecture"></div>
+            </div>
+
+            <div class="pc-block" data-if="terminal">
+              <h4 class="pc-h">Terminal</h4>
+              <div class="term">
+                <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">~/work</span></div>
+                <div class="term-body" data-list="terminal" data-template="term-cmd"></div>
+              </div>
+            </div>
+
+            <div class="pc-block">
+              <h4 class="pc-h">Impact</h4>
+              <ul class="pc-impact" data-list="impact" data-template="impact-row"></ul>
+            </div>
+
+            <div class="pc-block">
+              <h4 class="pc-h">Stack</h4>
+              <ul class="pc-stack" data-list="stack" data-template="stack-item"></ul>
+            </div>
+          </article>
+        </template>
+
+        <template id="term-cmd">
+          <div class="term-cmd">
+            <div class="term-prompt"><span class="dollar">$</span> <span class="cmd" data-bind="cmd"></span></div>
+            <div class="term-out" data-list="out" data-template="term-line"></div>
+          </div>
+        </template>
+        <template id="term-line"><div class="term-line" data-bind="."></div></template>
+
+        <template id="impact-row">
+          <li class="impact-row">
+            <span class="ir-k" data-bind="label"></span>
+            <span class="ir-v" data-bind="value"></span>
+          </li>
+        </template>
+        <template id="stack-item"><li data-bind="."></li></template>
+      </section>
+
+      <section id="experience" class="section container">
+        <h2>Experience</h2>
+        <ol class="timeline" data-list="experience" data-template="exp-item"></ol>
+        <template id="exp-item">
+          <li class="exp">
+            <div class="exp-head">
+              <h3 data-bind="role"></h3>
+              <span class="period" data-bind="period"></span>
+            </div>
+            <p class="company" data-bind="company"></p>
+            <ul data-list="highlights" data-template="highlight-item"></ul>
+          </li>
+        </template>
+        <template id="highlight-item"><li data-bind="."></li></template>
+      </section>
+
+      <section id="awards" class="section container">
+        <h2>Awards & Recognition</h2>
+        <p class="section-lead">A few honors I'm proud of — with the reason each was awarded, in the words of the folks I worked with.</p>
+        <div class="carousel" data-carousel data-interval="4500" aria-roledescription="carousel" aria-label="Awards">
+          <button class="carousel-arrow prev" type="button" aria-label="Previous award">‹</button>
+          <div class="carousel-viewport">
+            <div class="carousel-track" data-list="awards" data-template="award-card"></div>
+          </div>
+          <button class="carousel-arrow next" type="button" aria-label="Next award">›</button>
+          <div class="carousel-dots" role="tablist" aria-label="Select award"></div>
+        </div>
+        <template id="award-card">
+          <article class="carousel-slide award-slide" data-bind-css-var="--card-color:color" aria-roledescription="slide">
+            <div class="award-badge" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="42" height="42">
+                <path d="M24 4l5.5 11 12 1.8-8.7 8.3 2 12L24 31.6 13.2 37l2-12-8.7-8.3 12-1.8L24 4z" fill="currentColor" opacity=".18"/>
+                <path d="M24 4l5.5 11 12 1.8-8.7 8.3 2 12L24 31.6 13.2 37l2-12-8.7-8.3 12-1.8L24 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="award-body">
+              <h3 data-bind="title"></h3>
+              <p class="award-meta">
+                <span class="award-issuer" data-bind="issuer"></span>
+                <span class="award-year" data-bind="year"></span>
+              </p>
+              <p class="award-desc" data-bind="description"></p>
+              <blockquote class="award-quote" data-if="quote">
+                <p class="award-quote-text" data-bind="quote"></p>
+                <footer class="award-quote-by">
+                  — <strong data-bind="quoteBy"></strong>, <span class="award-quote-role" data-bind="quoteRole"></span>
+                </footer>
+              </blockquote>
+            </div>
+          </article>
+        </template>
+      </section>
+
+      <section id="contact" class="section container">
+        <h2>Contact</h2>
+        <p>Reach out at <a data-bind="contact.email" data-bind-attr="href:contact.email" data-bind-mailto="true"></a>.</p>
+        <ul class="socials" data-list="contact.socials" data-template="social-item"></ul>
+        <template id="social-item">
+          <li><a data-bind="label" data-bind-attr="href:url" target="_blank" rel="noopener"></a></li>
+        </template>
+      </section>
+    </main>
+
+    <footer class="site-footer container">
+      <p>© <span id="year"></span> <span data-bind="profile.name"></span>. Built with plain HTML, CSS, and a sprinkle of JS.</p>
+    </footer>
+
+    <!-- content.js MUST load before main.js -->
+    <script src="content.js"></script>
+    <script src="assets/js/main.js" defer></script>
+  </body>
+</html>
